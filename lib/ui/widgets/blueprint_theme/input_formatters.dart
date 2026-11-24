@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Enteros con separador de miles mientras se escribe ("1240000" →
 /// "1.240.000"), para montos en COP y kilómetros. Se leen de vuelta con
@@ -13,7 +13,7 @@ class ThousandsSeparatorInputFormatter extends TextInputFormatter {
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
-    String digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+    String digits = newValue.text.replaceAll(RegExp('[^0-9]'), '');
     if (digits.isEmpty) return TextEditingValue.empty;
     if (digits.length > maxDigits) return oldValue;
     String formatted = integerFormat.format(int.parse(digits));
@@ -30,4 +30,4 @@ class ThousandsSeparatorInputFormatter extends TextInputFormatter {
 
 /// Solo dígitos y un separador decimal (coma o punto), ej. galones.
 final TextInputFormatter decimalInputFormatter =
-    FilteringTextInputFormatter.allow(RegExp(r'^[0-9]*[.,]?[0-9]*'));
+    FilteringTextInputFormatter.allow(RegExp('^[0-9]*[.,]?[0-9]*'));

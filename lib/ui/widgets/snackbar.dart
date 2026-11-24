@@ -1,14 +1,9 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of 'widgets.dart';
 
 void showInformationSnackBar(BuildContext context, String message) {
   ScaffoldMessenger.of(context).hideCurrentSnackBar();
-  ScaffoldMessenger.of(context).showSnackBar(
-    CustomSnackBar(
-      context: context,
-      label: message,
-      type: SnackbarType.information,
-    ),
-  );
+  ScaffoldMessenger.of(context)
+      .showSnackBar(CustomSnackBar(context: context, label: message));
 }
 
 void showErrorSnackBar(BuildContext context, String message) {
@@ -48,9 +43,8 @@ class CustomSnackBar extends SnackBar {
     SnackbarType type = SnackbarType.information,
     IconData? prefixIcon,
     ThemeData? themeData,
-    Key? key,
+    super.key,
   }) : super(
-         key: key,
          elevation: 2,
          shape: RoundedRectangleBorder(
            side: BorderSide(color: accentColorType(type)),

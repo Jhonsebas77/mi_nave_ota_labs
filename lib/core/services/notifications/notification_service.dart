@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.services;
+part of '../services.dart';
 
 abstract class NotificationService {
   Future<void> init();

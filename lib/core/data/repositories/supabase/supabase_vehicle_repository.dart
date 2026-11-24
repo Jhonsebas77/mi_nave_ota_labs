@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.data.repositories.supabase;
+part of 'supabase.dart';
 
 class SupabaseVehicleRepository implements VehicleRepository {
   /// Todas las tablas de la app viven en el schema `auto_log`, no en

@@ -7,8 +7,8 @@ import 'package:auto_log_mi_nave_ota_labs/core/constants/constants.dart';
 import 'package:auto_log_mi_nave_ota_labs/core/models/models.dart';
 import 'package:auto_log_mi_nave_ota_labs/ui/theme/theme.dart';
 import 'package:auto_log_mi_nave_ota_labs/ui/widgets/widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
   theme: appDarkTheme,
@@ -157,7 +157,7 @@ void main() {
             LicensePlateRestrictionSchedule(
               cityLabel: 'Ciudad de prueba',
               effectivePeriodLabel: 'Periodo de prueba',
-              effectiveFrom: DateTime.utc(2026, 1, 1),
+              effectiveFrom: DateTime.utc(2026),
               effectiveTo: DateTime.utc(2026, 12, 31),
               rulesByIsoWeekday: <int, LicensePlateRestrictionDayRule>{
                 DateTime.monday: const LicensePlateRestrictionDayRule(

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.constants;
+part of 'constants.dart';
 
 /// Intervalos por defecto (en km) para las barras de vida útil de
 /// Mantenimientos y Taller. Ajustables — no provienen del design_spec/tech_spec,

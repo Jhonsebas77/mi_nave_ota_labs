@@ -1,4 +1,4 @@
-library com.auto_log_mi_nave_ota_labs.app.core.data.repositories;
+library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

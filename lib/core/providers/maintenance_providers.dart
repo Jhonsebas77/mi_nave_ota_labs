@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.providers;
+part of 'providers.dart';
 
 const Logger _maintenanceLog = Logger('MaintenanceProviders');
 

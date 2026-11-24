@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.models;
+part of 'models.dart';
 
 /// Mirrors the `maintenances` table in Supabase (ver
 /// `supabase/sql/0008_maintenances.sql`), que sigue el schema de

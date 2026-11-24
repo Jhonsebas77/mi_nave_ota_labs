@@ -1,11 +1,9 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.theme;
+part of 'theme.dart';
 
 /// "Sharp 0px corners, industrial borders" del design_spec — una sola forma
 /// compartida aplicada globalmente vía ThemeData en vez de overrides por
 /// widget.
-const RoundedRectangleBorder kSharpShape = RoundedRectangleBorder(
-  borderRadius: BorderRadius.zero,
-);
+const RoundedRectangleBorder kSharpShape = RoundedRectangleBorder();
 
 final Border kIndustrialBorder = Border.all(
   color: BlueprintColors.outlineVariant,

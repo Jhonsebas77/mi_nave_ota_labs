@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Confirma la eliminación de un [LegalDocument]. Además de confirmar,
 /// advierte que se cancelan los recordatorios de vencimiento asociados (ver
@@ -12,7 +12,7 @@ Future<bool> showDeleteDocumentDialog(
     context: context,
     builder: (BuildContext context) => AlertDialog(
       backgroundColor: BlueprintColors.surfaceContainerLow,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      shape: const RoundedRectangleBorder(),
       title: const Text('Eliminar documento'),
       content: Text(
         'Vas a eliminar "${document.documentType.label}"'

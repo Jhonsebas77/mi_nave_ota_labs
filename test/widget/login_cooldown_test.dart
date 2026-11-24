@@ -1,8 +1,8 @@
 import 'package:auto_log_mi_nave_ota_labs/core/providers/providers.dart';
 import 'package:auto_log_mi_nave_ota_labs/ui/views/views.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// Arranca con una espera activa de 3 s, como tras varios fallos seguidos.

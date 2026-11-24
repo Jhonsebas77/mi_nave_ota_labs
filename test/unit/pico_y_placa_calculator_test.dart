@@ -67,7 +67,7 @@ void main() {
     });
 
     test('scheduleIsStale es true después de effectiveTo', () {
-      DateTime farFuture = DateTime.utc(2027, 6, 1);
+      DateTime farFuture = DateTime.utc(2027, 6);
       LicensePlateRestrictionResult result = isVehicleRestrictedToday(
         licensePlate: 'ABC0',
         today: farFuture,

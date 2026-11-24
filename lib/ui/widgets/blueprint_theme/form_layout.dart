@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Título de cada grupo de campos de un formulario.
 class BlueprintFormSectionHeader extends StatelessWidget {

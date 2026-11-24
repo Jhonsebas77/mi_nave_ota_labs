@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.constants;
+part of 'constants.dart';
 
 /// Preset rápido para `BlueprintColorPicker` — un tap rellena el hex. Ya no
 /// es la forma de guardar el color (ver `Vehicle.color`, que ahora persiste

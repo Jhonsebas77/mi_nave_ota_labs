@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.constants;
+part of 'constants.dart';
 
 /// Días antes del vencimiento de un `LegalDocument` en los que se agenda un
 /// recordatorio local. 30/15/7/1: da margen para agendar cita de RTM o pago,

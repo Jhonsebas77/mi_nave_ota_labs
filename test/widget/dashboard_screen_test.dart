@@ -4,9 +4,9 @@ import 'package:auto_log_mi_nave_ota_labs/core/models/models.dart';
 import 'package:auto_log_mi_nave_ota_labs/core/providers/providers.dart';
 import 'package:auto_log_mi_nave_ota_labs/ui/views/views.dart';
 import 'package:auto_log_mi_nave_ota_labs/ui/widgets/widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fakes.dart';
 
@@ -21,8 +21,8 @@ final Vehicle _vehicle = Vehicle(
   year: 2021,
   fuelType: FuelType.gasolinaCorriente,
   currentOdometer: 1000,
-  createdAt: DateTime(2024, 1, 1),
-  updatedAt: DateTime(2024, 1, 1),
+  createdAt: DateTime(2024),
+  updatedAt: DateTime(2024),
   color: 'Rojo',
 );
 
@@ -169,9 +169,7 @@ void main() {
   testWidgets('si fallan los documentos no los muestra como "sin registro" '
       'y permite reintentar', (WidgetTester tester) async {
     _FlakyLegalDocumentRepository repository = _FlakyLegalDocumentRepository(
-      seed: <LegalDocument>[
-        _doc('soat', DocumentType.soat, DateTime(2027, 1, 1)),
-      ],
+      seed: <LegalDocument>[_doc('soat', DocumentType.soat, DateTime(2027))],
     );
     await _pumpDashboard(tester, documents: repository);
 
@@ -194,8 +192,8 @@ void main() {
       documents: FakeLegalDocumentRepository(
         seed: <LegalDocument>[
           // SOAT anterior (vencido) y el renovado.
-          _doc('soat-old', DocumentType.soat, DateTime(2025, 10, 1)),
-          _doc('soat-new', DocumentType.soat, DateTime(2027, 10, 1)),
+          _doc('soat-old', DocumentType.soat, DateTime(2025, 10)),
+          _doc('soat-new', DocumentType.soat, DateTime(2027, 10)),
           // RTM vencida hace 3 días.
           _doc('rtm', DocumentType.rtm, DateTime(2026, 10, 8)),
         ],
@@ -215,9 +213,7 @@ void main() {
     await _pumpDashboard(
       tester,
       documents: FakeLegalDocumentRepository(
-        seed: <LegalDocument>[
-          _doc('soat', DocumentType.soat, DateTime(2027, 1, 1)),
-        ],
+        seed: <LegalDocument>[_doc('soat', DocumentType.soat, DateTime(2027))],
       ),
     );
 
@@ -244,7 +240,7 @@ void main() {
           FuelLog(
             id: 'f1',
             vehicleId: _vehicle.id,
-            date: DateTime(2026, 9, 1),
+            date: DateTime(2026, 9),
             odometer: 500,
             gallons: 10,
             totalCost: 160000,
@@ -252,7 +248,7 @@ void main() {
           FuelLog(
             id: 'f2',
             vehicleId: _vehicle.id,
-            date: DateTime(2026, 10, 1),
+            date: DateTime(2026, 10),
             odometer: 1000,
             gallons: 12,
             totalCost: 190000,

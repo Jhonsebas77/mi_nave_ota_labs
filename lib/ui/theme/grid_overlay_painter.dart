@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.theme;
+part of 'theme.dart';
 
 /// Grid overlay técnico del design_spec: líneas finas de `gridLine` sobre el
 /// fondo `background`, espaciadas cada 24px.

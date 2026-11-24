@@ -1,4 +1,4 @@
-library com.auto_log_mi_nave_ota_labs.app.core.providers;
+library;
 
 import 'dart:async';
 import 'dart:math' as math;

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Tarjeta del único vehículo del usuario: foto (o un panel con su color
 /// como respaldo), placa y acción de editar superpuestas, y nombre/año
@@ -132,7 +132,7 @@ class _VehicleBackground extends StatelessWidget {
             ),
           ),
         ),
-        errorBuilder: (_, __, ___) => _fallbackBackground(vehicle.color),
+        errorBuilder: (_, _, _) => _fallbackBackground(vehicle.color),
       );
     }
     return _fallbackBackground(vehicle.color);

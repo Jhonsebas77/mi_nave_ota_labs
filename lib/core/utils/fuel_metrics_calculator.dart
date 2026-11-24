@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.utils;
+part of 'utils.dart';
 
 class FuelMetricsPoint {
   const FuelMetricsPoint({required this.date, required this.kmPerGallon});

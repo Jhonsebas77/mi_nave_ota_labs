@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.providers;
+part of 'providers.dart';
 
 /// Índice del tab activo (Inicio/Gasolina/Legal/Taller/Acciones). Vive fuera
 /// de la pila de páginas del router porque estos 5 destinos no tienen

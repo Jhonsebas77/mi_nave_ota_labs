@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Dropdown de formulario con los mismos tokens visuales que
 /// [BlueprintTextField] (tipografía y decoración del tema), para que los

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Implementa el TopAppBar del Shared Components JSON de design_spec.md:
 /// avatar leading, headline central, ícono de settings trailing, borde

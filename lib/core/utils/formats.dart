@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.utils;
+part of 'utils.dart';
 
 /// Pesos colombianos con el símbolo adelante: "$ 240.000". El patrón por
 /// defecto de `es_CO` en intl lo pone al final ("240.000 $"); el locale se

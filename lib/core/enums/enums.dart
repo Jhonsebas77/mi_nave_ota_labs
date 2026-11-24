@@ -1,4 +1,4 @@
-library com.auto_log_mi_nave_ota_labs.app.core.enums;
+library;
 
 /// Enums que mapean los `CHECK` constraints del schema SQL (claude/tech_spec.md).
 

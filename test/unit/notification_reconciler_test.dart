@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/fakes.dart';
 
 void main() {
-  DateTime now = DateTime(2026, 1, 1);
+  DateTime now = DateTime(2026);
 
   group('NotificationReconciler.reconcileAll', () {
     test(

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 // Verde Oliva 526259
 /// Wrapper fino sobre [VehicleFormScreen]. Antes de mostrar el formulario,

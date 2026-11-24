@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.utils;
+part of 'utils.dart';
 
 /// Resuelve un `ImageProvider` para un adjunto (foto de vehículo/documento).
 ///

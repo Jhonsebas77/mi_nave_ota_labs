@@ -86,15 +86,15 @@ void main() {
     year: 2021,
     fuelType: FuelType.gasolinaCorriente,
     currentOdometer: odometer,
-    createdAt: DateTime(2024, 1, 1),
-    updatedAt: DateTime(2024, 1, 1),
+    createdAt: DateTime(2024),
+    updatedAt: DateTime(2024),
     color: 'Rojo',
   );
 
   FuelLog fuelLog({int odometer = 1500}) => FuelLog(
     id: '',
     vehicleId: vehicleId,
-    date: DateTime(2024, 6, 1),
+    date: DateTime(2024, 6),
     odometer: odometer,
     gallons: 8.5,
     totalCost: 120000,
@@ -105,7 +105,7 @@ void main() {
       id: userId,
       email: 'test@example.com',
       fullName: 'Test User',
-      createdAt: DateTime(2024, 1, 1),
+      createdAt: DateTime(2024),
     ),
   );
 

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Evita salir de un formulario con cambios sin guardar: si [dirty], el
 /// botón/gesto de volver pide confirmación (ver [showDiscardChangesDialog]).

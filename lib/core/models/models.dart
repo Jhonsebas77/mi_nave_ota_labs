@@ -1,4 +1,4 @@
-library com.auto_log_mi_nave_ota_labs.app.core.models;
+library;
 
 import '../enums/enums.dart';
 import '../utils/utils.dart';

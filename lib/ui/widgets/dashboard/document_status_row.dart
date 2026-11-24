@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Semáforo resumido de documentos del Dashboard en móvil: los mismos tipos
 /// que [DocumentStatusCards] (tablet/web) en una grilla 2×2 de chips. Tocar

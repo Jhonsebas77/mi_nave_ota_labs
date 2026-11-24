@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.models;
+part of '../models.dart';
 
 /// Regla de restricción "Pico y Placa" para un día de la semana.
 class LicensePlateRestrictionDayRule {

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Contenedor común de las secciones de resumen del dashboard (alertas,
 /// vida útil, gasolina): título en versalitas a la izquierda y, opcional,

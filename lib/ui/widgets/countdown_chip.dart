@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of 'widgets.dart';
 
 /// "Vence en N días" — countdown de vencimiento de un LegalDocument, con
 /// color según qué tan cerca esté el vencimiento.

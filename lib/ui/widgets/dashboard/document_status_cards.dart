@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Versión detallada de [DocumentStatusRow] para tablet/web (donde sobra
 /// ancho): una card por documento con entidad, número, vencimiento, estado y

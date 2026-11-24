@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.services;
+part of '../services.dart';
 
 /// Simulación del escáner OCR mencionado en design_spec.md (Registrar
 /// Documento / Agregar Vehículo). No hay reconocimiento óptico real: solo

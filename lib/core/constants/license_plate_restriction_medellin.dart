@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.constants;
+part of 'constants.dart';
 
 /// Tabla vigente para Medellín y el Valle de Aburrá, segundo semestre 2026.
 /// Fuente: claude/pico_y_placa_Medellin.md. Actualizar cada 6 meses.
@@ -11,7 +11,7 @@ final LicensePlateRestrictionSchedule picoYPlacaMedellin2026S2 =
     LicensePlateRestrictionSchedule(
       cityLabel: 'Medellín y Valle de Aburrá',
       effectivePeriodLabel: '2026-2 · Segundo semestre 2026',
-      effectiveFrom: DateTime.utc(2026, 7, 1),
+      effectiveFrom: DateTime.utc(2026, 7),
       effectiveTo: DateTime.utc(2026, 12, 31),
       rulesByIsoWeekday: <int, LicensePlateRestrictionDayRule>{
         DateTime.monday: const LicensePlateRestrictionDayRule(
@@ -59,7 +59,7 @@ const List<String> spanishWeekdayLabels = <String>[
 String weekdayLabel(int isoWeekday) => spanishWeekdayLabels[isoWeekday - 1];
 
 int? lastPlateDigit(String plate) {
-  String digits = plate.replaceAll(RegExp(r'[^0-9]'), '');
+  String digits = plate.replaceAll(RegExp('[^0-9]'), '');
   if (digits.isEmpty) return null;
   return int.parse(digits[digits.length - 1]);
 }

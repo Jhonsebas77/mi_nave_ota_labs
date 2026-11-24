@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Campo de fecha de formulario: muestra la fecha elegida y abre el picker
 /// al tocarlo (el picker lo resuelve [onTap], así cada formulario fija sus

@@ -87,8 +87,8 @@ void main() {
       year: 2018,
       fuelType: FuelType.diesel,
       currentOdometer: 0,
-      createdAt: DateTime.utc(2020, 1, 1),
-      updatedAt: DateTime.utc(2020, 1, 1),
+      createdAt: DateTime.utc(2020),
+      updatedAt: DateTime.utc(2020),
       color: '#000000',
     );
 
@@ -133,9 +133,9 @@ void main() {
     test('copyWith con null explícito vacía nickname, photoUrl y '
         'tankCapacityGallons (ValueWrapper)', () {
       Vehicle result = full.copyWith(
-        nickname: const ValueWrapper<String>(null),
-        photoUrl: const ValueWrapper<String>(null),
-        tankCapacityGallons: const ValueWrapper<double>(null),
+        nickname: const ValueWrapper<String>(),
+        photoUrl: const ValueWrapper<String>(),
+        tankCapacityGallons: const ValueWrapper<double>(),
       );
       expect(result.nickname, isNull);
       expect(result.photoUrl, isNull);
@@ -150,7 +150,7 @@ void main() {
     FuelLog full = FuelLog(
       id: 'log-1',
       vehicleId: 'veh-1',
-      date: DateTime.utc(2024, 3, 5, 12, 0),
+      date: DateTime.utc(2024, 3, 5, 12),
       odometer: 45230,
       gallons: 8.451,
       totalCost: 125000,
@@ -220,7 +220,7 @@ void main() {
       id: 'doc-2',
       vehicleId: 'veh-2',
       documentType: DocumentType.rtm,
-      expirationDate: DateTime.utc(2026, 8, 1),
+      expirationDate: DateTime.utc(2026, 8),
     );
 
     test('round-trip con todos los campos poblados', () {
@@ -263,10 +263,10 @@ void main() {
     test('copyWith con null explícito vacía cost, entityName, notes y '
         'documentNumber (ValueWrapper)', () {
       LegalDocument result = full.copyWith(
-        cost: const ValueWrapper<double>(null),
-        entityName: const ValueWrapper<String>(null),
-        notes: const ValueWrapper<String>(null),
-        documentNumber: const ValueWrapper<String>(null),
+        cost: const ValueWrapper<double>(),
+        entityName: const ValueWrapper<String>(),
+        notes: const ValueWrapper<String>(),
+        documentNumber: const ValueWrapper<String>(),
       );
       expect(result.cost, isNull);
       expect(result.entityName, isNull);
@@ -281,8 +281,8 @@ void main() {
 
     test('copyWith con issueDate y documentUrl en null también los vacía', () {
       LegalDocument result = full.copyWith(
-        issueDate: const ValueWrapper<DateTime>(null),
-        documentUrl: const ValueWrapper<String>(null),
+        issueDate: const ValueWrapper<DateTime>(),
+        documentUrl: const ValueWrapper<String>(),
       );
       expect(result.issueDate, isNull);
       expect(result.documentUrl, isNull);
@@ -308,7 +308,7 @@ void main() {
       vehicleId: 'veh-2',
       serviceType: MaintenanceServiceType.preventivo,
       category: 'Cambio de aceite',
-      date: DateTime.utc(2024, 5, 1),
+      date: DateTime.utc(2024, 5),
       odometer: 100,
       totalCost: 90000,
     );

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of 'widgets.dart';
 
 /// Chip/etiqueta genérico de borde + texto de color, para indicadores de
 /// estado cortos (tanque lleno, gasolina extra, día de hoy, restricción de

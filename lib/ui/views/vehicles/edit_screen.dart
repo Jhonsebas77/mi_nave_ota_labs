@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 /// Edita un vehículo ya existente. Recibe solo el `vehicleId` (no el
 /// [Vehicle] completo) para no acarrear un objeto potencialmente

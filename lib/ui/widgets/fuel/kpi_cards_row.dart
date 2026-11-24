@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Grilla 2×2 de KPIs debajo de la curva de rendimiento: arriba el gasto
 /// (mes y total), abajo la eficiencia (costo por km y autonomía). El

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.models;
+part of 'models.dart';
 
 /// Mirrors the `legal_documents` table in claude/tech_spec.md (más
 /// `document_number`, agregado después — ver

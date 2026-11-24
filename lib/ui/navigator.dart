@@ -1,6 +1,6 @@
-library com.auto_log_mi_nave_ota_labs.app.navigator;
+library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/enums/enums.dart';
 import '../core/utils/utils.dart';
@@ -14,9 +14,8 @@ class CustomNavigator {
     Widget view, {
     CustomNavigationAnimation animation = CustomNavigationAnimation.slideRight,
   }) {
-    Navigator.of(
-      context,
-    ).push(AnimationRoute(page: view, animationType: animation));
+    Navigator.of(context)
+        .push(AnimationRoute(page: view, animationType: animation));
   }
 
   void pop(BuildContext context) {
@@ -40,12 +39,11 @@ class AnimationRoute extends PageRouteBuilder<Widget> {
         CustomNavigationAnimation.slideRight,
   }) : super(
          transitionDuration: const Duration(milliseconds: 300),
-         pageBuilder:
-             (
-               BuildContext context,
-               Animation<double> animation,
-               Animation<double> secondaryAnimation,
-             ) => page,
+         pageBuilder: (
+           BuildContext context,
+           Animation<double> animation,
+           Animation<double> secondaryAnimation,
+         ) => page,
          transitionsBuilder:
              (
                BuildContext context,

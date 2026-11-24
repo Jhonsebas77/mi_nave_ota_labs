@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Resumen de vida útil (Aceite/Llantas/Frenos) en el dashboard. Mismas
 /// barras que el tab Taller; [onViewAll] lleva a ese tab.

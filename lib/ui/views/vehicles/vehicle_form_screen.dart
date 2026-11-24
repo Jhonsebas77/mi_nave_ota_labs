@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 /// Placas colombianas: carro `ABC123`, moto `ABC12D` y moto antigua `ABC12`.
 /// Se valida sobre la placa ya normalizada (ver [_normalizePlate]).
@@ -6,7 +6,7 @@ final RegExp _plateRegExp = RegExp(r'^[A-Z]{3}[0-9]{2}[A-Z0-9]?$');
 
 /// Mayúsculas, sin espacios ni guiones: "abc-123 " → "ABC123".
 String _normalizePlate(String plate) =>
-    plate.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
+    plate.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
 
 const int _minVehicleYear = 1950;
 const double _maxTankCapacityGallons = 100;
@@ -180,7 +180,7 @@ class _VehicleFormScreenState extends ConsumerState<VehicleFormScreen>
       context: context,
       builder: (BuildContext context) => AlertDialog(
         backgroundColor: BlueprintColors.surfaceContainerLow,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        shape: const RoundedRectangleBorder(),
         title: const Text('Bajar el odómetro'),
         content: Text(
           'El odómetro quedará por debajo del valor actual '

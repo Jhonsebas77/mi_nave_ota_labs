@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 /// Decide qué pantalla raíz mostrar según `AuthStatus`. Reemplaza la lógica
 /// que antes vivía en el ya borrado `AppRouterDelegate.build()`: al pasar de

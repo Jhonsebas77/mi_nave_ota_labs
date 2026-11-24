@@ -1,5 +1,11 @@
 # Auto Log
 
+![Flutter](https://img.shields.io/badge/Flutter-3.50.0-02569B?logo=flutter)
+![Dart](https://img.shields.io/badge/Dart-3.14.0-0175C2?logo=dart)
+![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?logo=android)
+![iOS](https://img.shields.io/badge/iOS-13.0%2B-000000?logo=apple)
+![Web](https://img.shields.io/badge/Web-PWA-4285F4?logo=googlechrome)
+
 A Flutter app to keep a vehicle's paperwork and running costs in one place:
 fuel logs and consumption, legal documents (SOAT, RTM, taxes…), maintenance
 history and Medellín's *pico y placa* driving restriction. Built for the
@@ -43,7 +49,7 @@ Other behavior:
 
 | Area | Choice |
 | --- | --- |
-| SDK | Flutter 3.41 / Dart `^3.11.4` |
+| SDK | Flutter 3.50 / Dart `^3.14.0` |
 | State management | [Riverpod 3](https://riverpod.dev) (`flutter_riverpod`), no code generation |
 | Backend | `supabase_flutter` (Auth email + password, Postgres, Storage) |
 | Charts / animation | `fl_chart`, `flutter_animate`, `shimmer` (loading skeletons) |

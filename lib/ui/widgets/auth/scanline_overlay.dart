@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Línea de escaneo horizontal animada de arriba a abajo, en loop cada 8s.
 /// Portado de app_track_ota_labs (ScanlineOverlay).

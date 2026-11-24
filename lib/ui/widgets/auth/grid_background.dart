@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Fondo de grilla tipo "blueprint" para la vista de login. Portado de
 /// app_track_ota_labs (GridBackground); a diferencia de [BlueprintScaffold]

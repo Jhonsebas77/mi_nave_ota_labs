@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.models;
+part of '../models.dart';
 
 /// Una rotación completa, vigente para un período explícito. El período
 /// vigente permite detectar en la UI cuándo la tabla quedó desactualizada,

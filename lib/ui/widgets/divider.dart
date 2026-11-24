@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of 'widgets.dart';
 
 class CustomDivider extends StatelessWidget {
   const CustomDivider({

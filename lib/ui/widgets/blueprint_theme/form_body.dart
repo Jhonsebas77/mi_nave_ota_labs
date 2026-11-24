@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Cuerpo scrolleable de los formularios: centra el contenido y lo limita a
 /// [Breakpoints.formMaxWidth] para que en web/tablet los inputs no se estiren

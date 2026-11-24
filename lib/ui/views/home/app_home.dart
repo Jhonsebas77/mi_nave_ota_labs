@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 /// Shell persistente: TopAppBar + BottomNavBar + IndexedStack de los 5 tabs
 /// del design_spec (Inicio/Gasolina/Legal/Taller/Acciones). Acciones va al

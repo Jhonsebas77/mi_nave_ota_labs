@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of 'widgets.dart';
 
 /// Barra de vida útil de un componente de mantenimiento (Aceite/Llantas/Frenos).
 /// [progress] en [0, +inf): 1.0 = 100% del intervalo consumido (vencido).

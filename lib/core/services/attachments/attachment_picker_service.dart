@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.services;
+part of '../services.dart';
 
 /// Selección y subida de adjuntos (foto/PDF) para documentos legales,
 /// facturas de mantenimiento y fotos de vehículo.
@@ -9,7 +9,7 @@ part of com.auto_log_mi_nave_ota_labs.app.services;
 /// se retorna el *object path* resultante — no una URL, porque el bucket es
 /// privado y solo sirve mediante URLs firmadas con TTL (ver
 /// [signedUrlFor]) — ya no se guarda ninguna ruta local. Se lee como bytes
-/// (`XFile.readAsBytes` / `PlatformFile.bytes`) en vez de usar `dart:io`, así
+/// (`XFile.readAsBytes` / `PlatformFile.readAsBytes`) en vez de usar `dart:io`, así
 /// el mismo código funciona igual en mobile y en web.
 class AttachmentPickerService {
   final ImagePicker _imagePicker = ImagePicker();
@@ -55,13 +55,12 @@ class AttachmentPickerService {
     required String userId,
     required String category,
   }) async {
-    FilePickerResult? result = await FilePicker.pickFiles(
+    PlatformFile? file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: <String>['pdf'],
-      withData: true,
     );
-    Uint8List? bytes = result?.files.single.bytes;
-    if (bytes == null) return null;
+    if (file == null) return null;
+    Uint8List bytes = await file.readAsBytes();
     return _upload(
       bytes: bytes,
       extension: 'pdf',

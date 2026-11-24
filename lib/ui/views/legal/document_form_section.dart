@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 /// Formulario compartido para registrar y editar un [LegalDocument].
 ///

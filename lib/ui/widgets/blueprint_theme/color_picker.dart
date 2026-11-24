@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// `Color.red`/`.green`/`.blue` (0-255 int) están deprecados en favor de los
 /// componentes `.r`/`.g`/`.b` (double 0.0-1.0) — este helper hace la

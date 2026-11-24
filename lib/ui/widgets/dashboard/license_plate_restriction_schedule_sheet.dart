@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Tabla completa de los días con restricción vehicular ("pico y placa"),
 /// abierta desde [LicensePlateRestrictionCard] ("Ver calendario del mes").

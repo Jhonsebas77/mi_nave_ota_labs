@@ -10,7 +10,7 @@ MaintenanceRecord _record({required String category, required int odometer}) =>
       vehicleId: 'v1',
       serviceType: MaintenanceServiceType.preventivo,
       category: category,
-      date: DateTime(2026, 1, 1),
+      date: DateTime(2026),
       odometer: odometer,
       totalCost: 10000,
     );

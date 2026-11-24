@@ -1,4 +1,4 @@
-library com.auto_log_mi_nave_ota_labs.app.core.constants;
+library;
 
 import 'dart:ui';
 

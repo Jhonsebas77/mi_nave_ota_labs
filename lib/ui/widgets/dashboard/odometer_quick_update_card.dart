@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 class OdometerQuickUpdateCard extends ConsumerWidget {
   const OdometerQuickUpdateCard({required this.vehicle, super.key});
@@ -106,7 +106,7 @@ class _OdometerUpdateDialogState extends State<OdometerUpdateDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
     backgroundColor: BlueprintColors.surfaceContainerLow,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+    shape: const RoundedRectangleBorder(),
     title: const Text('Actualizar odómetro'),
     content: Form(
       key: _formKey,

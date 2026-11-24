@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of 'widgets.dart';
 
 /// Zona técnica de carga de adjuntos (foto/PDF), estilo "drop-zone" del
 /// design system. Presentacional: la lógica real de selección de archivo
@@ -62,7 +62,7 @@ class UploadZone extends StatelessWidget {
                       // Adjuntos viejos guardados como ruta local (antes de
                       // subir a Supabase Storage) pueden ya no existir en
                       // disco — se muestra un ícono en vez de crashear.
-                      errorBuilder: (_, __, ___) => const Icon(
+                      errorBuilder: (_, _, _) => const Icon(
                         Icons.broken_image_outlined,
                         color: BlueprintColors.textMuted,
                         size: 32,

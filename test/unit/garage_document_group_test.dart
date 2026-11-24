@@ -16,7 +16,7 @@ void main() {
     LegalDocument oldSoat = doc('old', DocumentType.soat, DateTime(2025, 3));
     LegalDocument olderSoat = doc('older', DocumentType.soat, DateTime(2024));
     LegalDocument newSoat = doc('new', DocumentType.soat, DateTime(2026, 3));
-    LegalDocument rtm = doc('rtm', DocumentType.rtm, DateTime(2026, 1));
+    LegalDocument rtm = doc('rtm', DocumentType.rtm, DateTime(2026));
 
     // Orden del repositorio: vencimiento ascendente.
     GarageDocumentGroup group = garageDocumentGroup(<LegalDocument>[
@@ -55,7 +55,7 @@ void main() {
   });
 
   test('el nivel ignora el historial y es null sin vigentes', () {
-    DateTime now = DateTime(2026, 6, 1);
+    DateTime now = DateTime(2026, 6);
     LegalDocument expiredOld = doc('old', DocumentType.soat, DateTime(2025));
     LegalDocument current = doc('new', DocumentType.soat, DateTime(2027));
 

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Aviso al tope del dashboard con los documentos vencidos o por vencer
 /// (los de cualquier tipo, no solo los 4 del resumen), del más urgente al

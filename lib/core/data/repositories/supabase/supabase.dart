@@ -1,4 +1,4 @@
-library com.auto_log_mi_nave_ota_labs.app.core.data.repositories.supabase;
+library;
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 

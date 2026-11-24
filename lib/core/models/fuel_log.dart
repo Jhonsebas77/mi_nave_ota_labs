@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.models;
+part of 'models.dart';
 
 /// Mirrors the `fuel_logs` table in Supabase (ver
 /// `supabase/sql/0003_fuel_logs.sql`, que sigue el schema de

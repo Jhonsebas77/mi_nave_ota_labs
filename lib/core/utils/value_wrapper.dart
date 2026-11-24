@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.utils;
+part of 'utils.dart';
 
 /// Envoltorio usado por los `copyWith` de este library en campos Nullable,
 /// para distinguir "parámetro no pasado" (se conserva el valor actual) de

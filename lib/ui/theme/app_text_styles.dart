@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.theme;
+part of 'theme.dart';
 
 /// Estilos de texto estáticos, accesibles sin `Theme.of(context)` (ej.
 /// `AppTextStyles.bodySmall`). Son la fuente única de verdad para

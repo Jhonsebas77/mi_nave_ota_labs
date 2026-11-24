@@ -28,28 +28,25 @@ void main() {
       expect(metrics.totalSpent, 0);
     });
 
-    test(
-      'un solo tanqueo no genera curva pero sí costo/km si hay distancia previa nula',
-      () {
-        List<FuelLog> logs = <FuelLog>[
-          _log(
-            date: DateTime(2026, 1, 1),
-            odometer: 1000,
-            gallons: 10,
-            totalCost: 100000,
-          ),
-        ];
-        FuelMetrics metrics = calculateFuelMetrics(logs);
-        expect(metrics.curve, isEmpty);
-        expect(metrics.averageKmPerGallon, isNull);
-        expect(metrics.totalSpent, 100000);
-      },
-    );
+    test('un solo tanqueo no genera curva pero sí costo/km si hay distancia previa nula', () {
+      List<FuelLog> logs = <FuelLog>[
+        _log(
+          date: DateTime(2026),
+          odometer: 1000,
+          gallons: 10,
+          totalCost: 100000,
+        ),
+      ];
+      FuelMetrics metrics = calculateFuelMetrics(logs);
+      expect(metrics.curve, isEmpty);
+      expect(metrics.averageKmPerGallon, isNull);
+      expect(metrics.totalSpent, 100000);
+    });
 
     test('curva km/gal solo usa pares consecutivos de tanque lleno', () {
       List<FuelLog> logs = <FuelLog>[
         _log(
-          date: DateTime(2026, 1, 1),
+          date: DateTime(2026),
           odometer: 1000,
           gallons: 10,
           totalCost: 100000,
@@ -80,7 +77,7 @@ void main() {
       () {
         List<FuelLog> logs = <FuelLog>[
           _log(
-            date: DateTime(2026, 1, 1),
+            date: DateTime(2026),
             odometer: 1000,
             gallons: 10,
             totalCost: 100000,
@@ -118,7 +115,7 @@ void main() {
     test('los galones del primer lleno no cuentan para el tramo siguiente', () {
       List<FuelLog> logs = <FuelLog>[
         _log(
-          date: DateTime(2026, 1, 1),
+          date: DateTime(2026),
           odometer: 1000,
           gallons: 10,
           totalCost: 100000,
@@ -156,7 +153,7 @@ void main() {
     test('parciales antes del primer lleno se ignoran en la curva', () {
       List<FuelLog> logs = <FuelLog>[
         _log(
-          date: DateTime(2026, 1, 1),
+          date: DateTime(2026),
           odometer: 900,
           gallons: 3,
           totalCost: 30000,
@@ -185,7 +182,7 @@ void main() {
     test('costo/km usa todo el historial incluyendo tanqueos parciales', () {
       List<FuelLog> logs = <FuelLog>[
         _log(
-          date: DateTime(2026, 1, 1),
+          date: DateTime(2026),
           odometer: 1000,
           gallons: 10,
           totalCost: 100000,
@@ -266,7 +263,7 @@ void main() {
     test('distancia negativa (Odómetro mal cargado) se reporta como 0', () {
       List<FuelLog> logs = <FuelLog>[
         _log(
-          date: DateTime(2026, 1, 1),
+          date: DateTime(2026),
           odometer: 2000,
           gallons: 10,
           totalCost: 100000,

@@ -3,9 +3,9 @@ import 'package:auto_log_mi_nave_ota_labs/core/enums/enums.dart';
 import 'package:auto_log_mi_nave_ota_labs/core/models/models.dart';
 import 'package:auto_log_mi_nave_ota_labs/core/providers/providers.dart';
 import 'package:auto_log_mi_nave_ota_labs/ui/views/views.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Simula que la tabla `maintenances` todavía no existe en Supabase.
 class _UnavailableMaintenanceRepository implements MaintenanceRepository {
@@ -44,8 +44,8 @@ void main() {
     year: 2021,
     fuelType: FuelType.gasolinaCorriente,
     currentOdometer: 1000,
-    createdAt: DateTime(2024, 1, 1),
-    updatedAt: DateTime(2024, 1, 1),
+    createdAt: DateTime(2024),
+    updatedAt: DateTime(2024),
     color: 'Rojo',
   );
 

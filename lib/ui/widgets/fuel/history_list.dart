@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Historial de tanqueos como sliver: se usa dentro de un `CustomScrollView`
 /// para que la lista virtualice de verdad (solo construye los `Dismissible`
@@ -152,7 +152,7 @@ class _FuelHistorySliverState extends ConsumerState<FuelHistorySliver> {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         backgroundColor: BlueprintColors.surfaceContainerLow,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        shape: const RoundedRectangleBorder(),
         title: const Text('Eliminar tanqueo'),
         content: Text(
           'Vas a eliminar el tanqueo del ${_formatDate(log.date)} '

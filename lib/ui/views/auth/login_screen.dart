@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -180,10 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(
-                        'SYSTEM_STATUS',
-                        style: _label(size: 9, spacing: 1.5),
-                      ),
+                      Text('SYSTEM_STATUS', style: _label(size: 9)),
                       const SizedBox(height: 4),
                       Row(
                         children: <Widget>[
@@ -316,7 +313,7 @@ class _LoginScreenState extends State<LoginScreen> {
       const SizedBox(height: 16),
       _buildUserDisplay(),
       const SizedBox(height: 16),
-      Text('SECURE_CREDENTIAL', style: _label(size: 9, spacing: 1.5)),
+      Text('SECURE_CREDENTIAL', style: _label(size: 9)),
       const SizedBox(height: 8),
       _buildPasswordInput(),
       if (_errorMsg != null) ...<Widget>[
@@ -352,7 +349,7 @@ class _LoginScreenState extends State<LoginScreen> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('SYSTEM_USER', style: _label(size: 8, spacing: 1.5)),
+            Text('SYSTEM_USER', style: _label(size: 8)),
             const SizedBox(height: 2),
             Text(hardcodedEmail.replaceAll('@gmail.com', ''), style: _label()),
           ],
@@ -434,7 +431,7 @@ class _LoginScreenState extends State<LoginScreen> {
         disabledBackgroundColor: BlueprintColors.accentOrange.withAlpha(120),
         elevation: 0,
         padding: const EdgeInsets.symmetric(vertical: 20),
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        shape: const RoundedRectangleBorder(),
         side: const BorderSide(color: BlueprintColors.accentOrange, width: 1),
       ),
       child: _isCoolingDown
@@ -530,7 +527,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             style: _label(
                               color: BlueprintColors.accentOrange,
                               size: 9,
-                              spacing: 1.5,
                             ),
                           ),
                           const SizedBox(height: 4),

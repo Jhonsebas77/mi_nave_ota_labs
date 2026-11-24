@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.theme;
+part of 'theme.dart';
 
 /// Breakpoints y anchos máximos del layout adaptativo. Valores alineados con
 /// las pantallas desktop del proyecto de Stitch "Panel Vehicular Colombia".

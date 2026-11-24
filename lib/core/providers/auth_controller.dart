@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.providers;
+part of 'providers.dart';
 
 class AuthState {
   const AuthState({required this.status, this.user, this.errorMessage});
@@ -107,7 +107,7 @@ class AuthController extends Notifier<AuthState> {
         // Ya se marcó el estado local como no autenticado arriba; este
         // signOut solo intenta avisarle a Supabase, y sin red va a fallar
         // de la misma forma (AuthRetryableFetchException) — se ignora.
-        await _auth.signOut(scope: sb.SignOutScope.local);
+        await _auth.signOut();
       } catch (_) {
         // No hay nada más que hacer sin conexión: lo local ya quedó limpio.
       }

@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Cuatro corchetes decorativos en las esquinas, tipo overlay de diagnóstico.
 /// Portado de app_track_ota_labs (CornerBrackets).
@@ -112,17 +112,21 @@ class _BracketPainter extends CustomPainter {
     for (BracketCorner corner in corners) {
       switch (corner) {
         case BracketCorner.topLeft:
-          canvas.drawLine(const Offset(0, 0), Offset(w, 0), paint);
-          canvas.drawLine(const Offset(0, 0), Offset(0, h), paint);
+          canvas
+            ..drawLine(Offset.zero, Offset(w, 0), paint)
+            ..drawLine(Offset.zero, Offset(0, h), paint);
         case BracketCorner.topRight:
-          canvas.drawLine(const Offset(0, 0), Offset(w, 0), paint);
-          canvas.drawLine(Offset(w, 0), Offset(w, h), paint);
+          canvas
+            ..drawLine(Offset.zero, Offset(w, 0), paint)
+            ..drawLine(Offset(w, 0), Offset(w, h), paint);
         case BracketCorner.bottomLeft:
-          canvas.drawLine(Offset(0, h), Offset(w, h), paint);
-          canvas.drawLine(const Offset(0, 0), Offset(0, h), paint);
+          canvas
+            ..drawLine(Offset(0, h), Offset(w, h), paint)
+            ..drawLine(Offset.zero, Offset(0, h), paint);
         case BracketCorner.bottomRight:
-          canvas.drawLine(Offset(0, h), Offset(w, h), paint);
-          canvas.drawLine(Offset(w, 0), Offset(w, h), paint);
+          canvas
+            ..drawLine(Offset(0, h), Offset(w, h), paint)
+            ..drawLine(Offset(w, 0), Offset(w, h), paint);
       }
     }
   }

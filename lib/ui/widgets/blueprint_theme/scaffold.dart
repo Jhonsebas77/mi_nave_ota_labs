@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Scaffold compartido: pinta el grid overlay del design system detrás del
 /// contenido. Usar en vez de [Scaffold] en cada pantalla para heredar el

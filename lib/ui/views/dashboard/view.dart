@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});

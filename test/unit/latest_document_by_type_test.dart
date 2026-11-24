@@ -16,7 +16,7 @@ void main() {
       'importar el orden de entrada', () {
     LegalDocument oldSoat = doc('old', DocumentType.soat, DateTime(2025, 3));
     LegalDocument newSoat = doc('new', DocumentType.soat, DateTime(2026, 3));
-    LegalDocument rtm = doc('rtm', DocumentType.rtm, DateTime(2026, 1));
+    LegalDocument rtm = doc('rtm', DocumentType.rtm, DateTime(2026));
 
     // Orden del repositorio: vencimiento ascendente.
     expect(

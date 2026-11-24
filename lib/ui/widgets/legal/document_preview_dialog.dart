@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Muestra el adjunto de un [LegalDocument] (imagen o PDF) en un [Dialog].
 /// Compartido entre la lista de documentos y su pantalla de detalle.
@@ -16,7 +16,7 @@ void showDocumentPreviewDialog(BuildContext context, String path) {
             )
           : SignedAttachmentImage(
               path: path,
-              errorBuilder: (_, __, ___) => const Padding(
+              errorBuilder: (_, _, _) => const Padding(
                 padding: EdgeInsets.all(24),
                 child: Text('No fue posible cargar la imagen adjunta.'),
               ),

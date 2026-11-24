@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('planRemindersForDocument', () {
     test('agenda los 4 offsets cuando el vencimiento está muy lejos', () {
-      DateTime now = DateTime(2026, 1, 1);
+      DateTime now = DateTime(2026);
       LegalDocument document = LegalDocument(
         id: 'doc-1',
         vehicleId: 'v1',
@@ -21,7 +21,7 @@ void main() {
     });
 
     test('solo agenda offsets cuya fecha resultante es futura', () {
-      DateTime now = DateTime(2026, 1, 1);
+      DateTime now = DateTime(2026);
       // Vence en 10 días: offsets 30 y 15 ya quedaron en el pasado.
       LegalDocument document = LegalDocument(
         id: 'doc-2',
@@ -37,7 +37,7 @@ void main() {
     });
 
     test('documento ya vencido no agenda ningún recordatorio', () {
-      DateTime now = DateTime(2026, 1, 1);
+      DateTime now = DateTime(2026);
       LegalDocument document = LegalDocument(
         id: 'doc-3',
         vehicleId: 'v1',

@@ -1,7 +1,7 @@
 import 'package:auto_log_mi_nave_ota_labs/ui/widgets/widgets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('SignedAttachmentImage sin tamaño explícito funciona dentro de '

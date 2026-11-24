@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.views;
+part of '../views.dart';
 
 /// Valores del formulario ya normalizados. Implementa `==` por valor
 /// para detectar si hay cambios sin guardar.

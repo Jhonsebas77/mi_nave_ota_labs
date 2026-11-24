@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.theme;
+part of 'theme.dart';
 
 /// Tema unificado que alimenta `ThemeData`/`MaterialApp` (botones, inputs,
 /// switches, chips, cards, snackbars, textTheme...). Todos los componentes

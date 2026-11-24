@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of 'widgets.dart';
 
 /// Skeletons de carga inicial (paquete `shimmer`) para los tabs del
 /// `AppShell`. Reemplazan al `CircularProgressIndicator` mientras llega la

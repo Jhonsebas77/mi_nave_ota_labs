@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Tarjeta resumen de "Pico y Placa" para el dashboard: estado de hoy,
 /// franja horaria, dígito de la placa y próximo día libre para circular,

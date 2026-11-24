@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.core.data.repositories;
+part of 'repositories.dart';
 
 /// Único punto de swap a Supabase: cuando se conecte el backend real, solo
 /// este archivo cambia (Mock*Repository -> Supabase*Repository); nada en

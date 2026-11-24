@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.services;
+part of 'services.dart';
 
 final Provider<OcrSimulationService> ocrSimulationServiceProvider =
     Provider<OcrSimulationService>((Ref ref) => OcrSimulationService());

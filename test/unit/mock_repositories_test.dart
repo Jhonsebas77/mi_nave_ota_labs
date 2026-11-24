@@ -37,7 +37,7 @@ void main() {
       'bumpOdometerIfHigher solo actualiza si el nuevo valor es mayor',
       () async {
         MockVehicleRepository repo = MockVehicleRepository();
-        Vehicle created = await repo.create(_vehicle(odometer: 1000));
+        Vehicle created = await repo.create(_vehicle());
         Vehicle unchanged = await repo.bumpOdometerIfHigher(created.id, 500);
         expect(unchanged.currentOdometer, 1000);
         Vehicle updated = await repo.bumpOdometerIfHigher(created.id, 1500);
@@ -60,7 +60,7 @@ void main() {
         FuelLog(
           id: '',
           vehicleId: 'v1',
-          date: DateTime(2026, 2, 1),
+          date: DateTime(2026, 2),
           odometer: 200,
           gallons: 5,
           totalCost: 50000,
@@ -70,7 +70,7 @@ void main() {
         FuelLog(
           id: '',
           vehicleId: 'v1',
-          date: DateTime(2026, 1, 1),
+          date: DateTime(2026),
           odometer: 100,
           gallons: 5,
           totalCost: 50000,
@@ -87,7 +87,7 @@ void main() {
         FuelLog(
           id: '',
           vehicleId: 'v1',
-          date: DateTime(2026, 1, 1),
+          date: DateTime(2026),
           odometer: 100,
           gallons: 5,
           totalCost: 50000,
@@ -97,7 +97,7 @@ void main() {
         FuelLog(
           id: '',
           vehicleId: 'v1',
-          date: DateTime(2026, 2, 1),
+          date: DateTime(2026, 2),
           odometer: 200,
           gallons: 5,
           totalCost: 50000,

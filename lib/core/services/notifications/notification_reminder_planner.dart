@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.services;
+part of '../services.dart';
 
 /// Id determinístico por (documento, offset): estable entre reprogramaciones
 /// del mismo documento, lo que hace seguro cancelar-por-id.

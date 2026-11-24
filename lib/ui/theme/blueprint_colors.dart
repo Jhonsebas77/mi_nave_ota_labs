@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.theme;
+part of 'theme.dart';
 
 /// Paleta del design system "Engineering Blueprint Schematic"
 /// (claude/design_spec.md). Los cuatro primeros valores vienen directo del

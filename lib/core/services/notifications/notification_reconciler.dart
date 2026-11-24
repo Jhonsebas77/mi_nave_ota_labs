@@ -1,14 +1,13 @@
-part of com.auto_log_mi_nave_ota_labs.app.services;
+part of '../services.dart';
 
 /// Orquesta el agendado/cancelación de recordatorios. Punto único de
 /// disparo desde: crear/editar/eliminar documento, inicio de la app
 /// (reconciliación completa) y el toggle de notificaciones en Settings.
 class NotificationReconciler {
   NotificationReconciler({
-    required NotificationService notificationService,
-    required LegalDocumentRepository legalDocumentRepository,
-  }) : _notificationService = notificationService,
-       _legalDocumentRepository = legalDocumentRepository;
+    required this._notificationService,
+    required this._legalDocumentRepository,
+  });
 
   final NotificationService _notificationService;
   final LegalDocumentRepository _legalDocumentRepository;

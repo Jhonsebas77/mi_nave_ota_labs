@@ -1,6 +1,6 @@
-library com.auto_log_mi_nave_ota_labs.app.ui.theme;
+library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/enums/enums.dart';
 

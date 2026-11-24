@@ -1,4 +1,4 @@
-part of com.auto_log_mi_nave_ota_labs.app.ui.widgets;
+part of '../widgets.dart';
 
 /// Anillo punteado que rota lentamente alrededor de [child] (usado para
 /// enmarcar el logo en el login). Portado de app_track_ota_labs
