@@ -35,7 +35,11 @@ class FuelMetricsScreen extends ConsumerWidget {
       ),
       body: logsAsync.when(
         loading: () => const FuelMetricsSkeleton(),
-        error: (Object error, _) => Center(child: Text('Error: $error')),
+        error: (Object error, _) => LoadErrorState(
+          message: 'No pudimos cargar tus tanqueos.',
+          retrying: logsAsync.isLoading,
+          onRetry: () => ref.invalidate(fuelLogsProvider(vehicleId)),
+        ),
         data: (List<FuelLog> logs) => logs.isEmpty
             ? const _FuelEmptyState()
             : CustomScrollView(

@@ -59,6 +59,7 @@ part 'legal/delete_document_dialog.dart';
 part 'legal/document_expiration_countdown.dart';
 part 'legal/document_preview_dialog.dart';
 part 'lifespan_bar.dart';
+part 'load_error_state.dart';
 part 'maintenance/lifespan_bar_group.dart';
 part 'maintenance/maintenance_kpis.dart';
 part 'maintenance/service_history_segmented_list.dart';

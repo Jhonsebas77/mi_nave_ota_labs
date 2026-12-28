@@ -135,7 +135,7 @@ class _DocumentDetailScreenState extends ConsumerState<DocumentDetailScreen> {
                     try {
                       await ref
                           .read(legalDocumentActionsProvider)
-                          .update(updated);
+                          .update(updated, previous: document);
                     } catch (e) {
                       _log.error('update(${updated.id}): $e');
                       if (!context.mounted) return;

@@ -26,15 +26,25 @@ List<ScheduledReminder> planRemindersForDocument(
 }) {
   List<ScheduledReminder> reminders = <ScheduledReminder>[];
   for (int offset in offsetsDays) {
-    DateTime fireAt = document.expirationDate.subtract(Duration(days: offset));
+    // Por componentes de fecha y no restando un `Duration`: el vencimiento
+    // llega de Supabase como medianoche UTC, que en Colombia cae el día
+    // anterior.
+    DateTime expiration = document.expirationDate;
+    DateTime fireAt = DateTime(
+      expiration.year,
+      expiration.month,
+      expiration.day - offset,
+      kDocumentReminderHour,
+    );
     if (fireAt.isAfter(now)) {
       reminders.add(
         ScheduledReminder(
           id: reminderIdFor(document.id, offset),
           fireAt: fireAt,
-          title: '${document.documentType.label} vence en $offset días',
-          body:
-              'Vence el ${document.expirationDate.day}/${document.expirationDate.month}/${document.expirationDate.year}.',
+          title:
+              '${document.documentType.label} vence en '
+              '$offset ${offset == 1 ? 'día' : 'días'}',
+          body: 'Vence el ${formatShortDate(expiration)}.',
         ),
       );
     }

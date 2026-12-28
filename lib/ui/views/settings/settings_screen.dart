@@ -7,7 +7,7 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    SettingsState settings = ref.watch(settingsControllerProvider);
+    SettingsState? settings = ref.watch(settingsControllerProvider).value;
     AppUser? user = ref.watch(authControllerProvider).user;
 
     return BlueprintScaffold(
@@ -38,8 +38,8 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: kIsWeb
                 ? const Text('No disponible en la versión web.')
                 : null,
-            value: settings.notificationsEnabled,
-            onChanged: kIsWeb
+            value: settings?.notificationsEnabled ?? true,
+            onChanged: kIsWeb || settings == null
                 ? null
                 : (bool v) => ref
                       .read(settingsControllerProvider.notifier)

@@ -97,7 +97,8 @@ class _LegalGarageScreenState extends ConsumerState<LegalGarageScreen>
     AsyncValue<List<LegalDocument>> documentsAsync = ref.watch(
       legalDocumentsProvider(vehicleId),
     );
-    DateTime now = DateTime.now();
+    // Ver todayProvider: este tab queda montado al cambiar el día.
+    DateTime now = ref.watch(todayProvider);
     List<LegalDocument>? documents = documentsAsync.value;
     List<GarageDocumentGroup>? groups = documents == null
         ? null
@@ -130,7 +131,8 @@ class _LegalGarageScreenState extends ConsumerState<LegalGarageScreen>
               loading: () => const LegalDocumentsSkeleton(),
               // El error ya lo loguea legalDocumentsProvider; aquí solo se
               // ofrece reintentar sin mostrar la excepción al usuario.
-              error: (Object error, _) => _DocumentsErrorState(
+              error: (Object error, _) => LoadErrorState(
+                message: 'No pudimos cargar tus documentos.',
                 retrying: documentsAsync.isLoading,
                 onRetry: () =>
                     ref.invalidate(legalDocumentsProvider(vehicleId)),
@@ -393,54 +395,6 @@ class _MissingDocumentsPrompt extends StatelessWidget {
           ],
         ),
       ],
-    ),
-  );
-}
-
-class _DocumentsErrorState extends StatelessWidget {
-  const _DocumentsErrorState({required this.onRetry, required this.retrying});
-
-  final VoidCallback onRetry;
-  final bool retrying;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          const Icon(
-            Icons.cloud_off_outlined,
-            size: 48,
-            color: BlueprintColors.textMuted,
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'No pudimos cargar tus documentos.',
-            style: AppTextStyles.bodyLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'Revisa tu conexión a internet e inténtalo de nuevo.',
-            style: AppTextStyles.bodySmall,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 24),
-          OutlinedButton.icon(
-            onPressed: retrying ? null : onRetry,
-            icon: retrying
-                ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.refresh),
-            label: const Text('Reintentar'),
-          ),
-        ],
-      ),
     ),
   );
 }

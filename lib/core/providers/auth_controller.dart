@@ -3,12 +3,18 @@ part of 'providers.dart';
 class AuthState {
   const AuthState({required this.status, this.user, this.errorMessage});
 
-  factory AuthState.authenticated(AppUser user) =>
-      AuthState(status: AuthStatus.authenticated, user: user);
+  /// [errorMessage]: aviso con la sesión todavía abierta (ej. sin internet
+  /// para renovar el token).
+  factory AuthState.authenticated(AppUser user, {String? errorMessage}) =>
+      AuthState(
+        status: AuthStatus.authenticated,
+        user: user,
+        errorMessage: errorMessage,
+      );
 
-  /// Sesión cerrada porque no se pudo validar (ej. falla de red al refrescar
-  /// el token) en vez de un logout explícito del usuario — `errorMessage` se
-  /// muestra una sola vez, vía snackbar, en `AuthGate`.
+  /// Sesión cerrada porque no se pudo validar en vez de un logout explícito
+  /// del usuario — `errorMessage` se muestra una sola vez, vía snackbar, en
+  /// `AuthGate`.
   factory AuthState.unauthenticatedWithError(String errorMessage) =>
       AuthState(status: AuthStatus.unauthenticated, errorMessage: errorMessage);
 
@@ -21,19 +27,21 @@ class AuthState {
     status: AuthStatus.unauthenticated,
   );
 
-  /// Igualdad estructural (por `status` + `user.id`): evita que Riverpod
-  /// notifique un rebuild cuando el listener de Supabase reemite el mismo
-  /// estado que ya teníamos (ver comentario en `_handleAuthStateChange`).
-  /// `errorMessage` queda fuera a propósito: es un aviso de una sola vez,
-  /// no parte del estado de auth en sí.
+  /// Igualdad estructural (`status`, `user.id` y `errorMessage`): evita que
+  /// Riverpod notifique un rebuild cuando el listener de Supabase reemite el
+  /// mismo estado que ya teníamos (ver `_handleAuthStateChange`).
+  /// Incluir `errorMessage` hace que un mismo error repetido (GoTrue reintenta
+  /// cada pocos segundos) se avise una sola vez. Quien solo necesite el
+  /// usuario debe usar `select` para no reaccionar a los avisos.
   @override
   bool operator ==(Object other) =>
       other is AuthState &&
       status == other.status &&
-      user?.id == other.user?.id;
+      user?.id == other.user?.id &&
+      errorMessage == other.errorMessage;
 
   @override
-  int get hashCode => Object.hash(status, user?.id);
+  int get hashCode => Object.hash(status, user?.id, errorMessage);
 }
 
 /// Login contra Supabase Auth. La sesión la persiste `supabase_flutter` con
@@ -86,30 +94,35 @@ class AuthController extends Notifier<AuthState> {
     });
   }
 
-  /// GoTrue emite un error por este stream cuando el refresh automático del
-  /// token falla de forma "retryable" (típicamente
-  /// `AuthRetryableFetchException` por no poder alcanzar Supabase, ej. sin
-  /// internet) — a diferencia de un refresh token inválido, en ese caso
-  /// GoTrue NO cierra la sesión por su cuenta (sigue reintentando en el
-  /// siguiente tick), así que sin este handler el error queda sin capturar
-  /// y revienta la app.
+  /// GoTrue emite un error por este stream cuando no puede renovar el token.
   ///
-  /// Como no hay red para confirmar si el token sigue siendo válido, no
-  /// tiene sentido dejar al usuario en un estado "autenticado" que no se
-  /// puede verificar: se cierra la sesión localmente y se avisa con un
-  /// mensaje (mostrado una vez, vía `AuthGate`) para que vuelva a iniciar
-  /// sesión cuando tenga conexión.
+  /// Si es por falta de conexión ([sb.AuthRetryableFetchException]), GoTrue
+  /// conserva la sesión y sigue reintentando: acá también se conserva y solo
+  /// se avisa (una vez, vía `AuthGate`). Al recuperar la conexión llega un
+  /// `tokenRefreshed` que limpia el aviso. Un refresh token inválido no pasa
+  /// por acá: GoTrue cierra la sesión y emite `signedOut`.
+  ///
+  /// Con cualquier otro error la sesión no se puede verificar: se cierra.
   void _handleAuthStateError(Object error, StackTrace stackTrace) {
     _log.error('onAuthStateChange error: $error');
     Future<void>.microtask(() async {
+      sb.Session? session = _auth.currentSession;
+      if (error is sb.AuthRetryableFetchException && session != null) {
+        state = AuthState.authenticated(
+          _toAppUser(session.user),
+          errorMessage:
+              'Sin conexión: no pudimos renovar tu sesión. '
+              'Lo intentaremos de nuevo.',
+        );
+        return;
+      }
       state = AuthState.unauthenticatedWithError(_authErrorMessage(error));
       try {
         // Ya se marcó el estado local como no autenticado arriba; este
-        // signOut solo intenta avisarle a Supabase, y sin red va a fallar
-        // de la misma forma (AuthRetryableFetchException) — se ignora.
-        await _auth.signOut();
+        // signOut solo intenta avisarle a Supabase.
+        await _signOut();
       } catch (_) {
-        // No hay nada más que hacer sin conexión: lo local ya quedó limpio.
+        // No hay nada más que hacer: lo local ya quedó limpio.
       }
     });
   }
@@ -141,17 +154,26 @@ class AuthController extends Notifier<AuthState> {
   /// (el dashboard, vía `ref.watch(vehiclesProvider)`) es quien dispara el
   /// fetch, ya con el `userId` correcto porque a esa altura el estado de
   /// auth ya está resuelto.
+  ///
+  /// Nunca lanza: la sesión ya es válida, y un fallo acá (ej. sin internet)
+  /// no debe reportarse como un error de login.
   Future<void> _afterAuthenticated() async {
-    await ref.read(notificationServiceProvider).requestPermissions();
-    bool notificationsEnabled = ref
-        .read(settingsControllerProvider)
-        .notificationsEnabled;
-    await ref
-        .read(notificationReconcilerProvider)
-        .reconcileAll(
-          now: DateTime.now(),
-          notificationsEnabled: notificationsEnabled,
-        );
+    try {
+      await ref.read(notificationServiceProvider).requestPermissions();
+      SettingsState settings = await ref.read(
+        settingsControllerProvider.future,
+      );
+      // Pudo cerrarse la sesión mientras se pedía el permiso.
+      if (!ref.mounted || _auth.currentSession == null) return;
+      await ref
+          .read(notificationReconcilerProvider)
+          .reconcileAll(
+            now: DateTime.now(),
+            notificationsEnabled: settings.notificationsEnabled,
+          );
+    } catch (e) {
+      _log.error('_afterAuthenticated: $e');
+    }
   }
 
   Future<String?> login({
@@ -209,8 +231,25 @@ class AuthController extends Notifier<AuthState> {
   }
 
   Future<void> logout() async {
-    await _auth.signOut();
+    await _signOut();
     state = AuthState.unauthenticated;
+  }
+
+  /// Cierra la sesión y cancela los recordatorios, para que no sigan
+  /// llegando los de una cuenta que ya salió. Se cancelan aunque falle el
+  /// aviso a Supabase: la sesión local queda cerrada igual.
+  Future<void> _signOut() async {
+    try {
+      await _auth.signOut();
+    } finally {
+      try {
+        await ref
+            .read(notificationReconcilerProvider)
+            .reconcileAll(now: DateTime.now(), notificationsEnabled: false);
+      } catch (e) {
+        _log.error('_signOut, cancelar recordatorios: $e');
+      }
+    }
   }
 }
 

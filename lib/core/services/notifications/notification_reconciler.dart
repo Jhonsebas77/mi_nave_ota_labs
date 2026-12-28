@@ -44,6 +44,9 @@ class NotificationReconciler {
   /// existentes en el repositorio de Supabase. Se ejecuta al iniciar la app
   /// (tras login) y cuando se reactiva el toggle de notificaciones en
   /// Settings.
+  ///
+  /// Los documentos se consultan antes de cancelar: si la consulta falla (ej.
+  /// sin internet), los recordatorios ya agendados se conservan.
   Future<void> reconcileAll({
     required DateTime now,
     required bool notificationsEnabled,
@@ -64,9 +67,10 @@ class NotificationReconciler {
     required DateTime now,
     required bool notificationsEnabled,
   }) async {
+    List<LegalDocument> documents = notificationsEnabled
+        ? await _legalDocumentRepository.getAll()
+        : const <LegalDocument>[];
     await _notificationService.cancelAll();
-    if (!notificationsEnabled) return;
-    List<LegalDocument> documents = await _legalDocumentRepository.getAll();
     await Future.wait(<Future<void>>[
       for (LegalDocument document in documents)
         for (ScheduledReminder reminder in planRemindersForDocument(

@@ -1,7 +1,7 @@
 part of 'services.dart';
 
-final Provider<OcrSimulationService> ocrSimulationServiceProvider =
-    Provider<OcrSimulationService>((Ref ref) => OcrSimulationService());
+final Provider<FlutterSecureStorage> secureStorageProvider =
+    Provider<FlutterSecureStorage>((Ref ref) => const FlutterSecureStorage());
 
 final Provider<AttachmentPickerService> attachmentPickerServiceProvider =
     Provider<AttachmentPickerService>((Ref ref) => AttachmentPickerService());

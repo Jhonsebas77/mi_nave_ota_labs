@@ -82,6 +82,13 @@ class AttachmentPickerService {
     return objectPath;
   }
 
+  /// Borra un adjunto de Storage. Ignora los datos viejos guardados como URL
+  /// pública o ruta local, que no son un *object path* del bucket.
+  Future<void> delete(String objectPath) async {
+    if (objectPath.startsWith('/') || objectPath.contains('://')) return;
+    await _bucketApi.remove(<String>[objectPath]);
+  }
+
   /// TTL de 1 hora: alcanza de sobra para ver el adjunto en pantalla y evita
   /// que un link copiado siga sirviendo indefinidamente.
   static const int _signedUrlTtlSeconds = 3600;

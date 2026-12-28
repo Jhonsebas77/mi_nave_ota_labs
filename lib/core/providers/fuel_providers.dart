@@ -1,11 +1,19 @@
 part of 'providers.dart';
 
+const Logger _fuelLog = Logger('FuelProviders');
+
 // ignore: always_specify_types
 final fuelLogsProvider = FutureProvider.autoDispose
-    .family<List<FuelLog>, String>(
-      (Ref ref, String vehicleId) =>
-          ref.watch(fuelLogRepositoryProvider).getByVehicle(vehicleId),
-    );
+    .family<List<FuelLog>, String>((Ref ref, String vehicleId) async {
+      try {
+        return await ref
+            .watch(fuelLogRepositoryProvider)
+            .getByVehicle(vehicleId);
+      } catch (e) {
+        _fuelLog.error('fuelLogsProvider($vehicleId): $e');
+        rethrow;
+      }
+    });
 
 // ignore: always_specify_types
 final fuelMetricsProvider = Provider.autoDispose.family<FuelMetrics, String>((

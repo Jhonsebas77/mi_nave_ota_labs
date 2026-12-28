@@ -5,7 +5,10 @@ const Logger _vehiclesLog = Logger('VehiclesNotifier');
 class VehiclesNotifier extends AsyncNotifier<List<Vehicle>> {
   @override
   Future<List<Vehicle>> build() async {
-    String? userId = ref.watch(authControllerProvider).user?.id;
+    // Solo el id: un aviso de conexión en AuthState no debe recargar la lista.
+    String? userId = ref.watch(
+      authControllerProvider.select((AuthState auth) => auth.user?.id),
+    );
     if (userId == null) return const <Vehicle>[];
     try {
       return await ref.read(vehicleRepositoryProvider).getByUser(userId);

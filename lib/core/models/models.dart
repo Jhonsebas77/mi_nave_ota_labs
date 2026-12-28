@@ -4,7 +4,6 @@ import '../enums/enums.dart';
 import '../utils/utils.dart';
 
 part 'app_user.dart';
-part 'document_ocr_result.dart';
 part 'fuel_log.dart';
 part 'legal_document.dart';
 part 'license_plate_restriction/day_rule.dart';
@@ -14,4 +13,3 @@ part 'maintenance_record.dart';
 part 'scheduled_reminder.dart';
 part 'service_plan.dart';
 part 'vehicle.dart';
-part 'vehicle_ocr_result.dart';

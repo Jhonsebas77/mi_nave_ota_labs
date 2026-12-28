@@ -25,9 +25,8 @@ class AuthGate extends ConsumerWidget {
         Navigator.of(context).popUntil((Route<dynamic> route) => route.isFirst);
       }
 
-      // Sesión cerrada por el propio AuthController (ej. no se pudo
-      // refrescar el token por falta de conexión), no por un logout manual
-      // del usuario: avisar con un snackbar antes de caer al login.
+      // Aviso del propio AuthController: sin conexión para renovar la sesión
+      // (que sigue abierta), o sesión cerrada sin un logout del usuario.
       String? errorMessage = next.errorMessage;
       if (errorMessage != null) {
         _log.error('authControllerProvider: $errorMessage');

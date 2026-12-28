@@ -4,3 +4,6 @@ part of 'constants.dart';
 /// recordatorio local. 30/15/7/1: da margen para agendar cita de RTM o pago,
 /// más dos recordatorios estándar y un último aviso.
 const List<int> kDocumentReminderOffsetsDays = <int>[30, 15, 7, 1];
+
+/// Hora local a la que se muestran los recordatorios.
+const int kDocumentReminderHour = 9;

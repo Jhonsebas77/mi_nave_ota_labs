@@ -120,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _syncCooldown();
 
     if (error == null) {
-      showSuccessSnackBar(context, 'Login successfully');
+      showSuccessSnackBar(context, 'Sesión iniciada');
     } else {
       _log.error('_login: $error');
       setState(() => _errorMsg = error);
