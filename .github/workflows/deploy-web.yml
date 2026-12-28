@@ -56,6 +56,13 @@ jobs:
       - name: SPA fallback
         run: cp build/web/index.html build/web/404.html
 
+      # Base relativa: el sitio publicado sigue cargando si se renombra el repo.
+      # 404.html conserva la base absoluta porque se sirve en cualquier ruta.
+      - name: Relative base href
+        run: |
+          sed -i 's|<base href="[^"]*">|<base href="./">|' build/web/index.html
+          grep -q '<base href="./">' build/web/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
