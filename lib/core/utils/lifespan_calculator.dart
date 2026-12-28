@@ -5,10 +5,18 @@ class LifespanStatus {
     required this.category,
     required this.progress,
     required this.lastServiceOdometer,
+    required this.remainingKm,
+    required this.intervalKm,
   });
   final MaintenanceLifespanCategory category;
   final double progress;
   final int lastServiceOdometer;
+
+  /// Km que faltan para cumplir el intervalo; negativo si ya se pasó.
+  final int remainingKm;
+
+  /// Cada cuántos km toca el servicio.
+  final int intervalKm;
 }
 
 MaintenanceLifespanCategory? _categoryForRecord(MaintenanceRecord record) {
@@ -25,26 +33,48 @@ MaintenanceLifespanCategory? _categoryForRecord(MaintenanceRecord record) {
 /// Calcula el progreso de vida útil (Aceite/Llantas/Frenos) del vehículo:
 /// busca el registro más reciente que matchee cada categoría por palabra
 /// clave y compara contra el Odómetro actual.
+///
+/// Con el [plan] del concesionario, sus revisiones con cambio de aceite
+/// también reinician el aceite. [oilIntervalKm] es el intervalo del modelo.
 List<LifespanStatus> calculateLifespans({
   required List<MaintenanceRecord> records,
   required int currentOdometer,
+  List<ServiceRevision> plan = const <ServiceRevision>[],
+  int oilIntervalKm = kOilChangeIntervalKm,
 }) {
   // Una sola pasada: la categoría de cada registro se resuelve una vez (y
   // no una vez por categoría), guardando el mayor odómetro de cada una.
   Map<MaintenanceLifespanCategory, int> lastOdometers =
       <MaintenanceLifespanCategory, int>{};
+  Set<int> oilRevisionKms = <int>{
+    for (ServiceRevision r in plan)
+      if (r.changesOil) r.km,
+  };
   for (MaintenanceRecord record in records) {
     MaintenanceLifespanCategory? category = _categoryForRecord(record);
-    if (category == null) continue;
-    if (record.odometer > (lastOdometers[category] ?? 0)) {
-      lastOdometers[category] = record.odometer;
+    // Una revisión puede contar para dos: "Revisión 30.000 km + frenos".
+    for (MaintenanceLifespanCategory c in <MaintenanceLifespanCategory>{
+      ?category,
+      if (oilRevisionKms.contains(_revisionKmOf(record)))
+        MaintenanceLifespanCategory.oil,
+    }) {
+      if (record.odometer > (lastOdometers[c] ?? 0)) {
+        lastOdometers[c] = record.odometer;
+      }
     }
   }
 
   return <LifespanStatus>[
     for (MaintenanceLifespanCategory category
         in MaintenanceLifespanCategory.values)
-      _lifespanFor(category, lastOdometers[category] ?? 0, currentOdometer),
+      _lifespanFor(
+        category,
+        lastOdometers[category] ?? 0,
+        currentOdometer,
+        category == MaintenanceLifespanCategory.oil
+            ? oilIntervalKm
+            : intervalKmFor(category),
+      ),
   ];
 }
 
@@ -52,8 +82,8 @@ LifespanStatus _lifespanFor(
   MaintenanceLifespanCategory category,
   int lastOdometer,
   int currentOdometer,
+  int interval,
 ) {
-  int interval = intervalKmFor(category);
   double progress = interval == 0
       ? 0.0
       : (currentOdometer - lastOdometer) / interval;
@@ -61,5 +91,7 @@ LifespanStatus _lifespanFor(
     category: category,
     progress: progress,
     lastServiceOdometer: lastOdometer,
+    remainingKm: lastOdometer + interval - currentOdometer,
+    intervalKm: interval,
   );
 }

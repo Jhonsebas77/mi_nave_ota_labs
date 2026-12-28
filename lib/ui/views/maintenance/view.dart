@@ -18,6 +18,7 @@ class MaintenanceScreen extends ConsumerWidget {
       maintenanceRecordsProvider(vehicleId),
     );
     List<LifespanStatus> lifespans = ref.watch(lifespanProvider(vehicleId));
+    ServicePlanProgress? plan = ref.watch(servicePlanProvider(vehicleId));
     // Ver maintenanceAvailableProvider: sin datos (cargando o módulo aún no
     // disponible en Supabase) no se muestra el botón +.
     bool available = ref.watch(maintenanceAvailableProvider);
@@ -54,6 +55,26 @@ class MaintenanceScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
+                        if (plan != null) ...<Widget>[
+                          ServicePlanCard(
+                            progress: plan,
+                            onRegister: (ServiceRevision revision) =>
+                                CustomNavigator().push(
+                                  context,
+                                  RegisterMaintenanceScreen(revision: revision),
+                                ),
+                          ),
+                          const SizedBox(height: 16),
+                        ],
+                        if (records.isNotEmpty) ...<Widget>[
+                          MaintenanceKpis(records: records),
+                          const SizedBox(height: 24),
+                        ],
+                        const Text(
+                          'Vida útil',
+                          style: AppTextStyles.titleMedium,
+                        ),
+                        const SizedBox(height: 12),
                         LifespanBarGroup(statuses: lifespans),
                         const SizedBox(height: 16),
                         const Text(

@@ -40,17 +40,54 @@ final lifespanProvider = Provider.autoDispose
       List<MaintenanceRecord> records =
           ref.watch(maintenanceRecordsProvider(vehicleId)).value ??
           const <MaintenanceRecord>[];
-      // Solo el odómetro de este vehículo: otros cambios del vehículo (foto,
+      // Solo los campos que se usan de este vehículo: otros cambios (foto,
       // apodo, etc.) no deben recalcular la vida útil.
-      int odometer = ref.watch(
+      var (String brand, String model, int odometer) = ref.watch(
         vehiclesProvider.select((AsyncValue<List<Vehicle>> vehicles) {
           for (Vehicle v in vehicles.value ?? const <Vehicle>[]) {
-            if (v.id == vehicleId) return v.currentOdometer;
+            if (v.id == vehicleId) return (v.brand, v.model, v.currentOdometer);
           }
-          return 0;
+          return ('', '', 0);
         }),
       );
-      return calculateLifespans(records: records, currentOdometer: odometer);
+      List<ServiceRevision>? plan = servicePlanFor(brand: brand, model: model);
+      return calculateLifespans(
+        records: records,
+        currentOdometer: odometer,
+        plan: plan ?? const <ServiceRevision>[],
+        // El único plan cargado hoy es el del K3.
+        oilIntervalKm: plan == null
+            ? kOilChangeIntervalKm
+            : kKiaK3OilChangeIntervalKm,
+      );
+    });
+
+/// Plan de revisiones del concesionario para el vehículo, o `null` si no hay
+/// uno cargado para su modelo (ver [servicePlanFor]).
+// ignore: always_specify_types
+final servicePlanProvider = Provider.autoDispose
+    .family<ServicePlanProgress?, String>((Ref ref, String vehicleId) {
+      List<MaintenanceRecord> records =
+          ref.watch(maintenanceRecordsProvider(vehicleId)).value ??
+          const <MaintenanceRecord>[];
+      // Solo los campos que usa el plan, igual que en lifespanProvider.
+      (String, String, int)? vehicle = ref.watch(
+        vehiclesProvider.select((AsyncValue<List<Vehicle>> vehicles) {
+          for (Vehicle v in vehicles.value ?? const <Vehicle>[]) {
+            if (v.id == vehicleId) return (v.brand, v.model, v.currentOdometer);
+          }
+          return null;
+        }),
+      );
+      if (vehicle == null) return null;
+      var (String brand, String model, int odometer) = vehicle;
+      List<ServiceRevision>? plan = servicePlanFor(brand: brand, model: model);
+      if (plan == null) return null;
+      return calculateServicePlan(
+        plan: plan,
+        records: records,
+        currentOdometer: odometer,
+      );
     });
 
 class MaintenanceActions {

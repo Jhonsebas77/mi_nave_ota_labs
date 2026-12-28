@@ -5,6 +5,13 @@ class LifespanBarGroup extends StatelessWidget {
 
   final List<LifespanStatus> statuses;
 
+  static String _detail(LifespanStatus s) {
+    String km = integerFormat.format(s.remainingKm.abs());
+    String interval = integerFormat.format(s.intervalKm);
+    return '${s.remainingKm < 0 ? 'Pasado por' : 'Faltan'} $km km · '
+        'cada $interval km';
+  }
+
   @override
   Widget build(BuildContext context) => Column(
     children: <Widget>[
@@ -12,6 +19,7 @@ class LifespanBarGroup extends StatelessWidget {
         LifespanBar(
           label: lifespanCategoryLabel(s.category),
           progress: s.progress,
+          detail: _detail(s),
         ),
         const SizedBox(height: 16),
       ],

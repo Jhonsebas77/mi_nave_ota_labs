@@ -103,15 +103,24 @@ class _ServiceHistorySegmentedListState
                         children: <Widget>[
                           Text(r.category, style: AppTextStyles.bodyLarge),
                           Text(
-                            '${r.serviceType.label} · ${r.odometer} km · '
-                            '${r.workshopName ?? "—"}',
+                            <String>[
+                              formatShortDate(r.date),
+                              '${integerFormat.format(r.odometer)} km',
+                              r.serviceType.label,
+                              ?r.workshopName,
+                            ].join(' · '),
                             style: AppTextStyles.bodySmall,
                           ),
+                          if (r.notes != null)
+                            Text(r.notes!, style: AppTextStyles.bodySmall),
                         ],
                       ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
-                      copFormat.format(r.totalCost),
+                      r.totalCost == 0
+                          ? 'Sin costo'
+                          : copFormat.format(r.totalCost),
                       style: AppTextStyles.bodyLarge,
                     ),
                   ],

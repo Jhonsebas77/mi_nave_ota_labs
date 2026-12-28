@@ -49,7 +49,11 @@ class _MaintenanceFormValues {
 }
 
 class RegisterMaintenanceScreen extends ConsumerStatefulWidget {
-  const RegisterMaintenanceScreen({super.key});
+  const RegisterMaintenanceScreen({this.revision, super.key});
+
+  /// Revisión del plan con la que se prellena el formulario.
+  final ServiceRevision? revision;
+
   static const String route = '/maintenance/register';
 
   @override
@@ -88,6 +92,13 @@ class _RegisterMaintenanceScreenState
   @override
   void initState() {
     super.initState();
+    ServiceRevision? revision = widget.revision;
+    if (revision != null) {
+      _categoryController.text = serviceRevisionCategory(revision);
+      _odometerController.text = integerFormat.format(revision.km);
+      int? price = revision.price;
+      if (price != null) _costController.text = integerFormat.format(price);
+    }
     _initialValues = _readForm();
   }
 

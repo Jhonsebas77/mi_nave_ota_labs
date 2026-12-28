@@ -3,10 +3,18 @@ part of 'widgets.dart';
 /// Barra de vida útil de un componente de mantenimiento (Aceite/Llantas/Frenos).
 /// [progress] en [0, +inf): 1.0 = 100% del intervalo consumido (vencido).
 class LifespanBar extends StatelessWidget {
-  const LifespanBar({required this.label, required this.progress, super.key});
+  const LifespanBar({
+    required this.label,
+    required this.progress,
+    this.detail,
+    super.key,
+  });
 
   final String label;
   final double progress;
+
+  /// Texto opcional debajo de la barra (p. ej. cuántos km faltan).
+  final String? detail;
 
   Color get _color {
     if (progress >= 1.0) return BlueprintColors.danger;
@@ -42,6 +50,10 @@ class LifespanBar extends StatelessWidget {
             ),
           ],
         ),
+        if (detail != null) ...<Widget>[
+          const SizedBox(height: 4),
+          Text(detail!, style: AppTextStyles.bodySmall),
+        ],
       ],
     );
   }

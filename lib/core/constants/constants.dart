@@ -8,6 +8,7 @@ import '../models/models.dart';
 part 'document_reminder_cadence.dart';
 part 'license_plate_restriction_medellin.dart';
 part 'maintenance_intervals.dart';
+part 'service_plan_kia_k3.dart';
 part 'vehicle_colors.dart';
 
 const String hardcodedEmail = String.fromEnvironment('AUTH_EMAIL');

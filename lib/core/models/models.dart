@@ -12,5 +12,6 @@ part 'license_plate_restriction/result.dart';
 part 'license_plate_restriction/schedule.dart';
 part 'maintenance_record.dart';
 part 'scheduled_reminder.dart';
+part 'service_plan.dart';
 part 'vehicle.dart';
 part 'vehicle_ocr_result.dart';
