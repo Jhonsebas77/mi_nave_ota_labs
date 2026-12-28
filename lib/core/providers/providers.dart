@@ -13,6 +13,7 @@ import '../models/models.dart';
 import '../services/services.dart';
 import '../utils/utils.dart';
 
+part 'app_icon_controller.dart';
 part 'auth_controller.dart';
 part 'fuel_providers.dart';
 part 'home_providers.dart';

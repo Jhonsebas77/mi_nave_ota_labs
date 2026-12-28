@@ -63,6 +63,7 @@ part 'maintenance/lifespan_bar_group.dart';
 part 'maintenance/maintenance_kpis.dart';
 part 'maintenance/service_history_segmented_list.dart';
 part 'maintenance/service_plan_card.dart';
+part 'settings/app_icon_selector.dart';
 part 'settings/version.dart';
 part 'signed_attachment_image.dart';
 part 'skeletons.dart';

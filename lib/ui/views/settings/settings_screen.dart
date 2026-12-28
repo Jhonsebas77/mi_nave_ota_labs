@@ -45,6 +45,7 @@ class SettingsScreen extends ConsumerWidget {
                       .read(settingsControllerProvider.notifier)
                       .toggleNotifications(v),
           ),
+          const AppIconSelector(),
           const SizedBox(height: 24),
           OutlinedButton(
             onPressed: () => _logout(context, ref),

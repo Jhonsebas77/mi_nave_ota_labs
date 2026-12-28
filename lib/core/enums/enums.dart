@@ -196,3 +196,22 @@ enum BracketCorner { topLeft, topRight, bottomLeft, bottomRight }
 /// Acción elegida en la hoja de adjuntos de los formularios (ver
 /// `_AttachmentUploadMixin`).
 enum AttachmentAction { camera, gallery, pdf, remove }
+
+/// Íconos de la app incluidos en el binario. Agregar uno requiere también
+/// declararlo en Android e iOS (ver "App icons" en el README).
+enum AppIcon {
+  main(null, 'Original', 'assets/app_icons/main.png'),
+  light('light', 'Claro', 'assets/app_icons/light.png'),
+  orange('orange', 'Naranja', 'assets/app_icons/orange.png');
+
+  const AppIcon(this.id, this.label, this.asset);
+
+  /// Id que usa el lado nativo; `null` es el ícono principal.
+  final String? id;
+  final String label;
+  final String asset;
+
+  /// Un id desconocido cae al ícono principal.
+  static AppIcon fromId(String? id) =>
+      values.firstWhere((AppIcon icon) => icon.id == id, orElse: () => main);
+}

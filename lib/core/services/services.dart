@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
@@ -18,6 +19,7 @@ import '../enums/enums.dart';
 import '../models/models.dart';
 import '../utils/utils.dart';
 
+part 'app_icon/app_icon_service.dart';
 part 'attachments/attachment_picker_service.dart';
 part 'notifications/flutter_local_notification_service.dart';
 part 'notifications/notification_providers.dart';
